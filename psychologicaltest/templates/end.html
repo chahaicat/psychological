@@ -26,9 +26,24 @@
         h1 {
             color: #333;
             font-size: 24px;
-            margin-bottom: 25px;
+            margin-bottom: 20px;
             padding-bottom: 10px;
             border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .welcome-message {
+            background-color: #f0f7ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .welcome-message p {
+            color: #333;
+            font-size: 16px;
+            font-weight: 500;
+            margin: 0;
         }
         .score-section {
             text-align: center;
@@ -92,6 +107,9 @@
 <body>
     <div class="container">
         <h1>潜意识评分结果</h1>
+        <div class="welcome-message">
+            <p>亲爱的 {{ username|default:'未知用户' }}，以下是你的测试结果：</p>
+        </div>
         <div class="score-section">
             <div class="score-number" id="score">{{ score }}</div>
             <div class="score-level" id="level">--</div>

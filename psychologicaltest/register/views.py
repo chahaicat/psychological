@@ -13,4 +13,6 @@ def register(request):
         age = int(request.POST.get('uage'))
         User.objects.create(uname=name,usex=sex,uage=age)
         request.session['username'] = name
+        request.session['gender'] = sex
+        request.session['age'] = age
         return redirect('/test_app/testdemo/')

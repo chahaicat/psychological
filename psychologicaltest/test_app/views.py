@@ -10,5 +10,8 @@ def testdemo(request):
     else:
         score = int(request.POST.get('total'))
         username = request.session.get('username', '未知用户')
-        Userscore.objects.create(name=username,score=score)
-        return render(request,'end.html',{'score':score})
+        # 从session获取性别和年龄信息
+        gender = request.session.get('gender', '未知')
+        age = request.session.get('age', 0)
+        Userscore.objects.create(name=username, gender=gender, age=age, score=score)
+        return render(request,'end.html',{'score':score, 'username': username})
